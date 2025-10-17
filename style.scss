@@ -1,0 +1,724 @@
+// Variables
+$primary-color: #92F000;
+$primary-hover: #79cc00;
+$background-dark: #000;
+$background-darker: #0a0a0a;
+$background-card: #111;
+$border-color: #222;
+$text-light: #fff;
+$text-muted: #ccc;
+$text-gray: #aaa;
+$font-family: 'Inter', sans-serif;
+
+// Mixins
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+@mixin flex-around {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+@mixin card-style {
+  background-color: $background-card;
+  border-radius: 15px;
+  padding: 30px;
+  transition: transform 0.3s ease;
+  
+  &:hover {
+    transform: translateY(-5px);
+  }
+}
+
+@mixin badge-style($bg-color: rgba(255, 255, 255, 0.1), $text-color: $text-light) {
+  background-color: $bg-color;
+  color: $text-color;
+  border-radius: 20px;
+  padding: 5px 15px;
+  font-size: 0.8rem;
+  margin-bottom: 20px;
+  display: inline-block;
+}
+
+// Base styles
+body {
+  background-color: $background-dark;
+  color: $text-light;
+  font-family: $font-family;
+}
+
+.navbar-brand {
+  font-weight: bold;
+  font-size: 1.5rem;
+  color: $text-light !important;
+  
+  i {
+    color: $primary-color !important; // Делаем иконку молнии зеленой
+    margin-right: 8px;
+  }
+}
+
+.navbar-brand {
+  font-weight: bold;
+  font-size: 1.5rem;
+}
+
+.nav-link {
+  color: $text-light !important;
+  margin-right: 20px;
+}
+
+.btn-primary {
+  background-color: $primary-color;
+  border-color: $primary-color;
+  color: $background-dark;
+  border-radius: 8px;
+  padding: 8px 20px;
+  font-weight: 600;
+  
+  &:hover {
+    background-color: $primary-hover;
+    border-color: $primary-hover;
+  }
+}
+
+// Hero Section
+.hero {
+  position: relative;
+  min-height: 688px;
+  display: flex;
+  align-items: center;
+  padding: 80px 0;
+  overflow: hidden;
+}
+
+.hero-content-wrapper {
+  padding-left: 120px;
+  padding-right: 40px;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-title {
+  font-size: 4rem;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 20px;
+}
+
+.hero-subtitle {
+  font-size: 1.1rem;
+  color: $text-muted;
+  margin-bottom: 40px;
+  max-width: 500px;
+}
+
+.decentralized-badge {
+  display: inline-flex;
+  align-items: center;
+  background-color: rgba(146, 240, 0, 0.1);
+  color: $primary-color;
+  padding: 5px 15px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  margin-bottom: 20px;
+  
+  .fa-circle {
+    font-size: 0.5em;
+    margin-right: 8px;
+  }
+}
+
+.hero-buttons {
+  .btn {
+    margin-right: 15px;
+    border-radius: 8px;
+    font-weight: 600;
+  }
+  
+  .btn-outline-light {
+    color: $text-light;
+    border-color: $text-light;
+    background-color: transparent;
+    padding: 10px 25px;
+    
+    &:hover {
+      color: $background-dark;
+      background-color: $primary-color;
+      border-color: $primary-color;
+    }
+    
+    .fa-play {
+      margin-right: 8px;
+    }
+  }
+}
+
+.hero-image {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: 750px;
+  object-fit: cover;
+  object-position: right center;
+  z-index: 0;
+  max-width: none;
+}
+
+// Partner Section
+.partner-section {
+  padding: 80px 0;
+  
+  h6 {
+    text-align: center;
+    color: #888;
+    margin-bottom: 40px;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+  }
+}
+
+.partner-logos {
+  @include flex-around;
+  flex-wrap: wrap;
+  
+  img {
+    max-width: 120px;
+    height: auto;
+    margin: 10px;
+    filter: grayscale(100%);
+    opacity: 0.7;
+    transition: all 0.3s ease;
+    
+    &:hover {
+      filter: grayscale(0%);
+      opacity: 1;
+    }
+  }
+}
+
+// Feature Section
+.feature-section {
+  padding: 80px 0;
+  width: 100%;
+  
+  .badge {
+    @include badge-style;
+  }
+  
+  h2 {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+  
+  p {
+    color: $text-muted;
+    max-width: 800px;
+    margin: 0 auto 60px;
+    text-align: center;
+    font-size: 1.1rem;
+  }
+}
+
+.feature-cards {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.feature-card {
+  @include card-style;
+  flex: 1;
+  text-align: center;
+  min-height: 350px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  
+  i {
+    font-size: 3rem;
+    color: $primary-color;
+    margin-bottom: 25px;
+  }
+  
+  h5 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+  }
+  
+  p {
+    color: $text-gray;
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 0;
+  }
+}
+
+// Адаптивность для мобильных устройств
+@media (max-width: 991.98px) {
+  .feature-section {
+    padding: 60px 0;
+    
+    h2 {
+      font-size: 2.5rem;
+    }
+    
+    p {
+      font-size: 1rem;
+      margin-bottom: 40px;
+    }
+  }
+  
+  .feature-cards {
+    flex-direction: column;
+    gap: 20px;
+    max-width: 600px;
+  }
+  
+  .feature-card {
+    min-height: 250px;
+    
+    i {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+    }
+    
+    h5 {
+      font-size: 1.3rem;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .feature-section {
+    padding: 40px 0;
+    
+    h2 {
+      font-size: 2rem;
+    }
+  }
+  
+  .feature-card {
+    min-height: 200px;
+    padding: 25px;
+    
+    i {
+      font-size: 2rem;
+      margin-bottom: 15px;
+    }
+    
+    h5 {
+      font-size: 1.2rem;
+    }
+    
+    p {
+      font-size: 0.9rem;
+    }
+  }
+}
+
+// Statistics Section
+.statistics-section {
+  padding: 80px 0;
+  text-align: center;
+  
+  .badge {
+    @include badge-style;
+  }
+  
+  h2 {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+  }
+  
+  p {
+    color: $text-muted;
+    max-width: 700px;
+    margin: 0 auto 40px;
+  }
+}
+
+.statistics-numbers {
+  @include flex-around;
+  flex-wrap: wrap;
+  
+  div {
+    margin: 20px;
+  }
+  
+  strong {
+    font-size: 2.5rem;
+    color: $primary-color;
+    display: block;
+  }
+  
+  span {
+    color: $text-gray;
+  }
+}
+
+// Tabs Section
+.tabs-section {
+  padding: 80px 0;
+  
+  .badge {
+    @include badge-style;
+  }
+  
+  h2 {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+  }
+  
+  p {
+    color: $text-muted;
+    max-width: 700px;
+    margin-bottom: 40px;
+  }
+}
+
+.nav-tabs {
+  border-bottom: 1px solid $border-color;
+  
+  .nav-link {
+    background-color: $background-card;
+    border: 1px solid $border-color;
+    border-radius: 8px 8px 0 0;
+    color: $text-light;
+    margin-right: 5px;
+    padding: 10px 20px;
+    
+    &.active {
+      background-color: $background-dark;
+      border-color: $border-color $border-color $background-dark;
+      color: $primary-color;
+    }
+  }
+}
+
+.tab-content {
+  background-color: $background-card;
+  border: 1px solid $border-color;
+  border-radius: 0 0 8px 8px;
+  padding: 20px;
+  margin-top: -1px;
+}
+
+.tabs-image {
+  max-width: 100%;
+  height: auto;
+  border-radius: 15px;
+}
+
+.tab-text {
+  h5 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  
+  p {
+    color: $text-gray;
+    font-size: 0.9rem;
+  }
+}
+
+// Testimonial Section
+.testimonial-section {
+  padding: 80px 0;
+  background-color: $background-darker;
+  
+  .badge {
+    @include badge-style;
+  }
+  
+  h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+  }
+  
+  p {
+    color: $text-muted;
+    max-width: 700px;
+    margin: 0 auto 40px;
+  }
+}
+
+.testimonial-card {
+  @include card-style;
+  margin: 20px auto;
+  max-width: 700px;
+  color: $text-light;
+  
+  p {
+    color: #ddd;
+    font-style: italic;
+    margin-bottom: 20px;
+  }
+  
+  h6 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+  }
+}
+
+.carousel-control-prev,
+.carousel-control-next {
+  width: auto;
+  padding: 0 15px;
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+}
+
+// FAQ Section
+.faq-section {
+  padding: 80px 0;
+  background-color: $background-darker;
+  
+  .badge {
+    @include badge-style;
+  }
+  
+  h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+  }
+  
+  p {
+    color: $text-muted;
+    max-width: 700px;
+    margin: 0 auto 40px;
+  }
+}
+
+.accordion-button {
+  background-color: $background-card;
+  color: $text-light;
+  border: 1px solid $border-color;
+  border-radius: 8px;
+  margin-bottom: 5px;
+  padding: 15px;
+  font-size: 1rem;
+  text-align: left;
+  position: relative;
+  
+  &:not(.collapsed) {
+    background-color: $background-dark;
+    color: $primary-color;
+    box-shadow: none;
+  }
+  
+  &:focus {
+    border-color: $border-color;
+    box-shadow: none;
+  }
+  
+  &::after {
+    content: '+';
+    font-size: 1.5rem;
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: $text-light;
+  }
+  
+  &:not(.collapsed)::after {
+    content: '−';
+    color: $primary-color;
+  }
+}
+
+.accordion-body {
+  background-color: $background-card;
+  color: $text-gray;
+  padding: 15px;
+  border: 1px solid $border-color;
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+}
+
+// Newsletter Section
+.newsletter-section {
+  background-color: $background-dark;
+  
+  h2 {
+    color: $text-light;
+    font-weight: 700;
+  }
+}// Modal
+.modal-body,
+.modal-title {
+  color: #000;
+}
+
+// Footer
+footer {
+  background-color: $background-dark !important;
+  
+  .navbar-brand {
+    i {
+      color: $primary-color;
+    }
+    
+    span {
+      color: $text-light;
+    }
+  }
+  
+  .btn-outline-light {
+    background-color: $primary-color;
+    color: $background-dark;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .navbar-nav {
+    background-color: #1a1a1a;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 10px;
+  }
+  
+  .hero {
+    min-height: auto;
+    padding: 50px 0;
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .hero-content-wrapper {
+    padding: 0 20px;
+  }
+  
+  .hero-title {
+    font-size: 2.5rem;
+  }
+  
+  .hero-subtitle {
+    font-size: 1rem;
+    max-width: 100%;
+  }
+  
+  .hero-buttons {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    
+    .btn {
+      margin-right: 0;
+      margin-bottom: 15px;
+      width: 80%;
+    }
+  }
+  
+  .decentralized-badge {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  .hero-image {
+    position: relative;
+    width: 100%;
+    height: 300px;
+    object-position: center;
+    margin-top: 30px;
+  }
+  
+  .partner-logos {
+    justify-content: space-around;
+    
+    img {
+      max-width: 100px;
+      margin: 10px;
+    }
+  }
+  
+  .feature-section,
+  .tabs-section {
+    h2 {
+      font-size: 2.3rem;
+      text-align: center;
+    }
+    
+    p {
+      text-align: center;
+    }
+  }
+  
+  .feature-cards {
+    justify-content: center;
+  }
+  
+  .feature-card {
+    width: 90%;
+    margin: 15px auto;
+  }
+  
+  .statistics-section {
+    h2 {
+      font-size: 2.3rem;
+    }
+  }
+  
+  .statistics-numbers {
+    justify-content: space-around;
+    
+    div {
+      margin: 20px;
+      text-align: center;
+    }
+  }
+  
+  .nav-tabs {
+    .nav-link {
+      margin-bottom: 5px;
+    }
+  }
+  
+  .tabs-image {
+    margin-bottom: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .testimonial-section,
+  .faq-section {
+    h2 {
+      font-size: 2rem;
+    }
+  }
+  
+  .testimonial-card {
+    padding: 20px;
+  }
+}
